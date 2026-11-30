@@ -41,6 +41,7 @@ plataforma administrativa: dado errado, operação perdida ou pessoa impedida de
 | RT-08 | Elementos que mudam sozinhos por temporizador (seção "Flaky", carrossel, contadores) | Confirmado | Alta | Baixo | Baixo | Fora do caminho crítico; não automatizados |
 | RT-09 | Diferenças entre motores: campo de data, saneamento do e-mail, toque em vez de clique | — | Média | Médio | Médio | Jornadas críticas em Firefox e WebKit |
 | RT-10 | Erro de JavaScript não tratado passa despercebido se o teste só olha o resultado final | — | Baixa | Alto | Médio | Fixture que reprova o teste em qualquer `pageerror` |
+| RT-11 | O ambiente de execução interfere no resultado: no macOS, o WebKit do Playwright não entrega cliques com a tela apagada | Confirmado | Média | Médio | Médio | Limitação documentada; a pipeline roda em Linux |
 
 ¹ Em um produto real seria perda de dados e subiria para Alto. Aqui é característica de uma aplicação de
 prática sem backend.

@@ -19,8 +19,8 @@ menor custo de manutenção possível.
    desktop e em mobile, e mediram o que o código não mostra: nomes acessíveis, foco, sobreposições, largura dos
    elementos e o resultado do axe.
 3. **Registro.** O que é risco foi para a [matriz de riscos](matriz-de-riscos.md); o que é verificável virou
-   cenário na [matriz de cenários](matriz-de-cenarios.md); o que já está quebrado foi para
-   `docs/defeitos-encontrados.md`.
+   cenário na [matriz de cenários](matriz-de-cenarios.md); o que já está quebrado foi para o
+   [relatório de defeitos](defeitos-encontrados.md).
 
 ## 3. Principais jornadas identificadas
 
@@ -103,7 +103,7 @@ em mobile.
 **Cenários adicionais.** O enunciado permite cenários além dos oito. Os únicos acrescentados são as provas de
 defeito (`@bug`, em `tests/known-defects/`): cada defeito encontrado na análise tem um teste que afirma o
 comportamento correto e hoje falha de forma esperada. Eles não ampliam a cobertura; são a evidência executável
-do relatório de defeitos e avisam quando um defeito for corrigido.
+do [relatório de defeitos](defeitos-encontrados.md) e avisam quando um defeito for corrigido.
 
 **O que não foi automatizado e por quê** está linha a linha na
 [matriz de cenários](matriz-de-cenarios.md). Em resumo: comportamento nativo do navegador (reset, `disabled`),
@@ -230,6 +230,9 @@ do Playwright instalados.
 - **Análise automatizada de acessibilidade é parcial.** O axe encontra só o que é verificável por regra. Não
   avalia se o rótulo faz sentido, a ordem lógica de foco, o que o leitor de tela anuncia, zoom ou movimento.
 - **Sem retries.** Uma oscilação de rede aparece como falha; a decisão é consciente (seção 8).
+- **WebKit no macOS exige a tela ligada.** Com a tela apagada ou a tampa fechada, o WebKit do Playwright não
+  entrega cliques (o evento cai no `<html>`) e o projeto `mobile-safari` falha por tempo esgotado. É uma
+  limitação do ambiente local, identificada pelo log de energia do sistema; Chromium e Firefox não são afetados.
 
 ## 13. Próximos passos
 

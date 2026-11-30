@@ -194,4 +194,3 @@ Pontos que não contrariam uma regra clara e dependem de decisão de produto.
 | O-07 | A busca cobre nome e e-mail; não encontra por perfil, situação ou ID, e não ignora espaços no início do termo. |
 | O-08 | O botão do menu recolhido não informa `aria-expanded`. |
 | O-09 | Os dados vivem na memória da página: recarregar descarta usuários adicionados, editados e excluídos. Esperado para uma aplicação de prática sem backend. |
-| O-10 | Durante a exploração, em uma janela de alguns minutos, cliques em itens do menu fixo foram interceptados no WebKit do Playwright em telas estreitas; toque e teclado funcionavam. Não se reproduziu depois em dezenas de execuções. Sem evidência de defeito da aplicação; fica o registro para investigação se voltar a ocorrer. |
