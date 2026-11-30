@@ -10,7 +10,10 @@ passar: o que está errado é afirmado como errado.
 |---|---|
 | Teste `@bug` | Um teste em `tests/known-defects/` afirma o comportamento correto e falha de forma esperada (`test.fail`). Rode com `npm run test:bugs`; o erro real de cada um aparece no relatório HTML. |
 | Baseline axe | A violação é detectada pelo axe no teste T7 e está listada em `src/data/a11y-baseline.ts`. O resultado completo fica anexado ao relatório. |
-| Exploratório | Encontrado e reproduzido manualmente; baixo impacto, sem teste dedicado. |
+| Exploratório | Encontrado e reproduzido na exploração da aplicação; baixo impacto, sem teste dedicado. |
+
+As capturas de tela deste documento foram tiradas da aplicação publicada em 30/11/2026 e estão em
+[evidencias](evidencias).
 
 **Severidade:** Alta = perda de dados ou bloqueio de uso para um grupo de pessoas; Média = regra anunciada e não
 cumprida, ou dificuldade relevante; Baixa = inconsistência sem efeito sobre os dados.
@@ -47,6 +50,8 @@ a coerência entre partes da aplicação, a WCAG 2.1 níveis A e AA e os padrõe
 - **Causa provável:** a legenda é montada com `início + 1` sem tratar o caso de zero resultados.
 - **Teste:** `tests/known-defects/users.bugs.spec.ts`
 
+![Busca por um termo inexistente: tabela vazia e legenda "Showing 1-0 of 0 entries"](evidencias/bug-01-busca-sem-resultado.png)
+
 ### BUG-02 · Editar um usuário com aspas duplas no nome trunca o nome
 
 - **Passos:** adicionar um usuário chamado `Ana "Nina" Souza`; a tabela mostra o nome completo. Clicar em
@@ -59,6 +64,14 @@ a coerência entre partes da aplicação, a WCAG 2.1 níveis A e AA e os padrõe
 - **Observação:** interpolação sem escape em atributo HTML costuma ter implicação de segurança. A suíte se
   limita ao sintoma funcional; a avaliação de segurança cabe ao time de desenvolvimento.
 - **Teste:** `tests/known-defects/users.bugs.spec.ts`
+
+Na tabela o nome está completo:
+
+![Tabela com o usuário Ana "Nina" Souza](evidencias/bug-02-nome-completo-na-tabela.png)
+
+Ao editar, o campo abre truncado:
+
+![Modal Edit User com o campo Name contendo apenas "Ana"](evidencias/bug-02-nome-truncado-no-modal.png)
 
 ### BUG-03 · Modal de usuário não gerencia o foco
 
@@ -99,6 +112,10 @@ a coerência entre partes da aplicação, a WCAG 2.1 níveis A e AA e os padrõe
   `maxlength="50"` e respeita o limite.
 - **Teste:** `tests/known-defects/forms.bugs.spec.ts`
 
+![Bio com 201 caracteres e o contador em 201/200](evidencias/bug-06-bio-201-de-200.png)
+
+![Mensagem de cadastro concluído](evidencias/bug-06-cadastro-aceito.png)
+
 ### BUG-07 · Erros de validação não são associados aos campos
 
 - **Passos:** enviar o formulário de registro vazio.
@@ -121,6 +138,8 @@ a coerência entre partes da aplicação, a WCAG 2.1 níveis A e AA e os padrõe
 - **Alcance:** a aplicação não envia o arquivo a um servidor, só o lista na tela. Em um produto real a
   severidade seria alta.
 - **Teste:** `tests/known-defects/forms.bugs.spec.ts` (arquivos gerados em memória)
+
+![Arquivo anotacoes.txt listado e a mensagem "Uploaded successfully!"](evidencias/bug-08-upload-txt-aceito.png)
 
 ### BUG-09 · Controles da tabela de usuários sem nome acessível
 
@@ -152,6 +171,11 @@ WCAG 1.4.3 Contraste Mínimo (nível AA): texto normal exige 4,5:1. Medido pelo 
 A situação do usuário, uma das informações centrais da tabela, é justamente o texto de pior contraste. Ela
 também é diferenciada só pela cor do selo, mas o texto ("active", "inactive", "pending") está presente, o que
 atende a WCAG 1.4.1.
+
+![Tabela de usuários: selos de perfil e de situação, legenda e paginação](evidencias/tabela-de-usuarios.png)
+
+Na mesma imagem estão os controles do BUG-09: as setas da paginação, os dois seletores e as caixas de
+seleção, todos sem nome acessível.
 
 ### BUG-11 · Modais de usuário: campos e seletor sem nome acessível
 
