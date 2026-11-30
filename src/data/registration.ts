@@ -49,7 +49,7 @@ export const INVALID_EMAILS = [
  * Test Data Builder do cadastro: sempre válido, completo e único.
  * A senha é gerada a cada chamada e não dá acesso a nada: não é um segredo.
  */
-export function buildRegistration(overrides: Partial<Registration> = {}): Registration {
+export function buildRegistration(overrides: Partial<Registration> = {}): Required<Registration> {
   const id = uniqueId();
   return {
     fullName: `Pessoa QA ${id}`,
