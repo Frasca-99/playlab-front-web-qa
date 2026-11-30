@@ -1,4 +1,4 @@
-import type { TestDetails } from '@playwright/test';
+import { expect, type TestDetails } from '@playwright/test';
 
 /**
  * Catálogo dos defeitos registrados em docs/defeitos-encontrados.md.
@@ -19,12 +19,26 @@ export const BUGS = {
   'BUG-08': 'Upload aceita extensão fora da lista anunciada e arquivo acima de 5 MB',
   'BUG-09': 'Controles da tabela de usuários sem nome acessível (paginação, seletores e caixas de seleção)',
   'BUG-10': 'Contraste de cor insuficiente em botões primários, selos e textos auxiliares',
-  'BUG-11': 'Modal de usuário: seletor de perfil sem nome acessível e rótulos não associados aos campos',
+  'BUG-11': 'Modais de usuário: campos e seletor de perfil sem nome acessível (rótulos não associados)',
   'BUG-12': '"Selecionar todos" continua marcado ao trocar de página, sem nenhuma linha selecionada',
   'BUG-13': '"Reset" não restaura a máscara do campo de senha',
 } as const;
 
 export type BugId = keyof typeof BUGS;
+
+/**
+ * Asserções para as provas de defeito.
+ *
+ * Tempo curto: os comportamentos provados são síncronos (a tela muda no mesmo instante do clique),
+ * então não há por que esperar os 5 s padrão por uma falha que já é esperada. Se o defeito for
+ * corrigido, a asserção passa de imediato.
+ *
+ * `softly` não interrompe o teste na primeira falha: quando um defeito tem mais de um sintoma,
+ * todos aparecem no relatório, e o teste só deixa de falhar quando todos forem corrigidos.
+ */
+const SYNCHRONOUS_UI = { timeout: 1_500 };
+export const quickly = expect.configure(SYNCHRONOUS_UI);
+export const softly = expect.configure({ ...SYNCHRONOUS_UI, soft: true });
 
 /** Detalhes para `test.fail(título, knownBug('BUG-xx'), corpo)`: tag @bug e anotação com o ID no relatório. */
 export function knownBug(...ids: BugId[]): TestDetails {

@@ -27,6 +27,11 @@ export default tseslint.config(
       'playwright/prefer-web-first-assertions': 'error',
       'playwright/missing-playwright-await': 'error',
       'playwright/valid-title': ['error', { ignoreTypeOfDescribeName: true }],
+      // Todo teste precisa afirmar algo. `quickly` e `softly` são o expect das provas de defeito.
+      'playwright/expect-expect': [
+        'error',
+        { assertFunctionNames: ['expectOnlyKnownDebt'], assertFunctionPatterns: ['^quickly', '^softly'] },
+      ],
     },
   },
 );
