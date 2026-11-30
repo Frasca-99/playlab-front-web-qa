@@ -1,0 +1,33 @@
+{
+  "name": "playlab-front-web-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Estratégia e automação de testes Front Web do PlayLab (case técnico de Engenharia de Qualidade)",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:mobile": "playwright test --project=mobile-chrome --project=mobile-safari",
+    "test:a11y": "playwright test --grep @a11y",
+    "test:bugs": "playwright test --grep @bug",
+    "test:sem-bugs": "playwright test --grep-invert @bug",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "browsers": "playwright install chromium firefox webkit"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.19.4",
+    "eslint": "^10.16.0",
+    "eslint-plugin-playwright": "^2.12.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

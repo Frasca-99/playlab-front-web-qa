@@ -1,0 +1,11 @@
+node_modules/
+
+# Evidências geradas a cada execução: ficam nos artefatos da pipeline, não no repositório
+playwright-report/
+test-results/
+blob-report/
+
+# Configuração local
+.env
+
+.DS_Store
