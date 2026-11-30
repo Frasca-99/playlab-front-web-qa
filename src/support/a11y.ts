@@ -24,10 +24,19 @@ export interface Violation {
   elements: string[];
 }
 
-/** Espera as animações de entrada terminarem: durante o fade o contraste calculado não é o final. */
+/**
+ * Espera as animações de entrada terminarem: durante o fade o contraste calculado não é o final.
+ * Animações sem fim (um indicador de carregamento girando, por exemplo) são ignoradas: esperar por
+ * elas travaria o teste.
+ */
 async function animationsFinished(region: Locator): Promise<void> {
   await region.evaluate((element) =>
-    Promise.all(element.getAnimations({ subtree: true }).map((animation) => animation.finished)),
+    Promise.all(
+      element
+        .getAnimations({ subtree: true })
+        .filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime))
+        .map((animation) => animation.finished),
+    ),
   );
 }
 
