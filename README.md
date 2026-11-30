@@ -117,11 +117,30 @@ ficam em `test-results/` o trace, o vídeo e a captura de tela. Para abrir um tr
 npx playwright show-trace test-results/<pasta-do-teste>/trace.zip
 ```
 
-Nada disso é versionado. No repositório ficam apenas duas imagens de uma execução local, em
-[docs/evidencias](docs/evidencias): a [visão geral do relatório](docs/evidencias/relatorio-html.png) e o
-detalhe de uma prova de defeito:
+Nada disso é versionado. No repositório ficam apenas capturas de tela leves, em
+[docs/evidencias](docs/evidencias): a [visão geral do relatório](docs/evidencias/relatorio-html.png) de uma
+execução local, o detalhe de uma prova de defeito e as telas da aplicação que mostram os defeitos.
+
+**Prova de defeito no relatório HTML** (anotação com o ID e o erro real):
 
 ![Prova do BUG-02 no relatório HTML: anotação com o ID do defeito e o erro real](docs/evidencias/prova-de-defeito-bug-02.png)
+
+**Defeitos na aplicação** (todos detalhados em [docs/defeitos-encontrados.md](docs/defeitos-encontrados.md)):
+
+| Defeito | Captura |
+|---|---|
+| BUG-01: busca sem resultado mostra "Showing 1-0 of 0 entries" | ![Tabela vazia com a legenda incoerente](docs/evidencias/bug-01-busca-sem-resultado.png) |
+| BUG-02: o nome `Ana "Nina" Souza` abre truncado na edição | ![Modal de edição com o nome truncado](docs/evidencias/bug-02-nome-truncado-no-modal.png) |
+| BUG-06: bio com 201 caracteres, contador em 201/200, cadastro aceito | ![Bio acima do limite](docs/evidencias/bug-06-bio-201-de-200.png) |
+| BUG-08: arquivo `.txt` aceito com "Uploaded successfully!" | ![Upload de arquivo fora da lista](docs/evidencias/bug-08-upload-txt-aceito.png) |
+
+**Tela reduzida** (Pixel 7, 412 px): a tabela rola dentro do próprio contêiner e o modal abre por cima do
+banner de cookies.
+
+<p>
+  <img src="docs/evidencias/mobile-tabela.png" alt="Tabela de usuários em tela reduzida, com o banner de cookies no rodapé" width="300" />
+  <img src="docs/evidencias/mobile-modal.png" alt="Modal Add New User em tela reduzida" width="300" />
+</p>
 
 ### Como ler o resultado
 
@@ -307,8 +326,8 @@ Os trade-offs de cada uma estão na [estratégia de testes](docs/estrategia-de-t
 
 ## Uso de Inteligência Artificial
 
-Usei um assistente de IA generativa, do tipo agente de código com acesso ao terminal e ao navegador, de forma
-ampla neste desafio.
+**Ferramenta:** Claude, da Anthropic, pelo Claude Code (agente de programação com acesso ao terminal e ao
+navegador). Foi usado de forma ampla neste desafio.
 
 **Em quais atividades**
 
@@ -317,6 +336,7 @@ ampla neste desafio.
 - **Estratégia:** primeira versão das matrizes de riscos e de cenários e do documento de estratégia.
 - **Código:** page objects, fixtures, builders, os oito testes, as provas de defeito, o lint e a pipeline.
 - **Documentação:** este README e o relatório de defeitos.
+- **Evidências:** as capturas de tela em `docs/evidencias`, tiradas da aplicação por roteiro.
 
 **Como o conteúdo foi validado**
 
@@ -340,8 +360,19 @@ ampla neste desafio.
 - Uma falha de clique no WebKit foi tratada primeiro como defeito de responsividade da aplicação. O
   diagnóstico mostrou que a causa era o ambiente: ela só acontece com a tela do Mac apagada. Virou limitação
   documentada, não defeito.
+- Uma espera pelo fim das animações, escrita para a análise do axe, travaria em qualquer região com animação
+  sem fim. O problema apareceu ao capturar as evidências e a espera passou a ignorar esse tipo de animação.
 - A ferramenta não consegue executar o GitHub Actions: o workflow foi validado por partes, e a primeira
   execução real precisa ser conferida.
+
+**Participação manual**
+
+- A condução foi minha: defini as regras de trabalho e o padrão de qualidade (abaixo) e pedi os ajustes finais
+  da entrega, como incluir as capturas de tela dos defeitos e declarar aqui a ferramenta usada.
+- Não editei os arquivos diretamente: as mudanças que pedi foram aplicadas pela própria ferramenta e conferidas
+  pela execução da suíte.
+- Cada defeito do relatório traz passos de reprodução que podem ser repetidos à mão no navegador, sem a
+  suíte; as capturas mostram o que aparece na tela em cada caso.
 
 **Decisões que são minhas** (regras que defini para o trabalho e que a ferramenta seguiu)
 
