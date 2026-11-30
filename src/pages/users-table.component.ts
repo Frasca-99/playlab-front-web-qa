@@ -71,10 +71,6 @@ export class UsersTable {
     return this.rowByEmail(email).getByRole('button', { name: 'Delete' });
   }
 
-  pageButton(pageNumber: number): Locator {
-    return this.pagination.getByRole('button', { name: String(pageNumber), exact: true });
-  }
-
   async searchFor(term: string): Promise<void> {
     await this.search.fill(term);
   }
@@ -106,6 +102,11 @@ export class UsersTable {
     const match = /of (\d+) entries/.exec(text);
     if (!match) throw new Error(`Legenda da tabela em formato inesperado: "${text}"`);
     return Number(match[1]);
+  }
+
+  /** Vai direto para uma página pelo botão numerado. */
+  async goToPage(pageNumber: number): Promise<void> {
+    await this.pagination.getByRole('button', { name: String(pageNumber), exact: true }).click();
   }
 
   /** Vai para a próxima página e só retorna quando a legenda refletir a mudança. */

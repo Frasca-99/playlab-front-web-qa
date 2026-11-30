@@ -37,7 +37,7 @@ test.describe('Usuários: ordenação e paginação', { tag: '@usuarios' }, () =
     await test.step('ordenar por nome (decrescente) vale para o conjunto inteiro, não só para a página', async () => {
       const expected = [...original].sort((a, b) => b.name.localeCompare(a.name));
 
-      await usersTable.pageButton(1).click();
+      await usersTable.goToPage(1);
       await usersTable.sortBy('Name');
       await usersTable.sortBy('Name');
 
@@ -49,7 +49,7 @@ test.describe('Usuários: ordenação e paginação', { tag: '@usuarios' }, () =
     await test.step('ordenar por ID (decrescente) trata o valor como número', async () => {
       const expected = [...original].sort((a, b) => b.id - a.id).slice(0, SEED.defaultPageSize);
 
-      await usersTable.pageButton(1).click();
+      await usersTable.goToPage(1);
       await usersTable.sortBy('ID');
       await usersTable.sortBy('ID');
 
