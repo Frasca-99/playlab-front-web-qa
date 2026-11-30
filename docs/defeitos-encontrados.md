@@ -18,26 +18,53 @@ As capturas de tela deste documento foram tiradas da aplicação publicada em 30
 **Severidade:** Alta = perda de dados ou bloqueio de uso para um grupo de pessoas; Média = regra anunciada e não
 cumprida, ou dificuldade relevante; Baixa = inconsistência sem efeito sobre os dados.
 
+**Prioridade:** é a ordem de correção, e não repete a severidade. Combina o dano, quantas pessoas são
+atingidas, se existe contorno e quanto custa corrigir. P0 = corrigir antes de qualquer entrega; P1 = corrigir
+no próximo ciclo; P2 = entra no backlog. É a mesma escala da [matriz de cenários](matriz-de-cenarios.md),
+aplicada aqui à correção.
+
 **Oráculos usados** (não há especificação da aplicação): o que a própria tela anuncia (limites, tipos, textos),
 a coerência entre partes da aplicação, a WCAG 2.1 níveis A e AA e os padrões da ARIA Authoring Practices.
 
 ## Resumo
 
-| ID | Área | Defeito | Severidade | Evidência |
-|---|---|---|---|---|
-| BUG-01 | Usuários | Busca sem resultado exibe "Showing 1-0 of 0 entries" | Baixa | Teste `@bug` |
-| BUG-02 | Usuários | Editar usuário com aspas duplas no nome trunca o nome | Alta | Teste `@bug` |
-| BUG-03 | Usuários, acessibilidade | Modal não recebe o foco, não fecha com Esc e o Tab vai para a página ao fundo | Alta | Teste `@bug` |
-| BUG-04 | Usuários, acessibilidade | Ordenação não funciona pelo teclado nem informa a direção | Média | Teste `@bug` |
-| BUG-05 | Usuários | Modal grava e-mail inválido e nome vazio | Média | Teste `@bug` |
-| BUG-06 | Registro | Bio aceita mais que os 200 caracteres do contador | Média | Teste `@bug` |
-| BUG-07 | Registro, acessibilidade | Erros de validação não são associados aos campos | Média | Teste `@bug` |
-| BUG-08 | Upload | Aceita extensão fora da lista e arquivo acima de 5 MB | Média | Teste `@bug` |
-| BUG-09 | Usuários, acessibilidade | Controles da tabela sem nome acessível | Alta | Baseline axe |
-| BUG-10 | Acessibilidade | Contraste de cor insuficiente | Média | Baseline axe |
-| BUG-11 | Usuários, acessibilidade | Modais de usuário: campos e seletor de perfil sem nome acessível | Média | Baseline axe |
-| BUG-12 | Usuários | "Selecionar todos" continua marcado ao trocar de página | Baixa | Exploratório |
-| BUG-13 | Registro | "Reset" não restaura a máscara da senha | Baixa | Exploratório |
+| ID | Área | Defeito | Severidade | Prioridade | Evidência |
+|---|---|---|---|---|---|
+| BUG-01 | Usuários | Busca sem resultado exibe "Showing 1-0 of 0 entries" | Baixa | P2 | Teste `@bug` |
+| BUG-02 | Usuários | Editar usuário com aspas duplas no nome trunca o nome | Alta | P0 | Teste `@bug` |
+| BUG-03 | Usuários, acessibilidade | Modal não recebe o foco, não fecha com Esc e o Tab vai para a página ao fundo | Alta | P1 | Teste `@bug` |
+| BUG-04 | Usuários, acessibilidade | Ordenação não funciona pelo teclado nem informa a direção | Média | P2 | Teste `@bug` |
+| BUG-05 | Usuários | Modal grava e-mail inválido e nome vazio | Média | P1 | Teste `@bug` |
+| BUG-06 | Registro | Bio aceita mais que os 200 caracteres do contador | Média | P2 | Teste `@bug` |
+| BUG-07 | Registro, acessibilidade | Erros de validação não são associados aos campos | Média | P1 | Teste `@bug` |
+| BUG-08 | Upload | Aceita extensão fora da lista e arquivo acima de 5 MB | Média | P2 | Teste `@bug` |
+| BUG-09 | Usuários, acessibilidade | Controles da tabela sem nome acessível | Alta | P1 | Baseline axe |
+| BUG-10 | Acessibilidade | Contraste de cor insuficiente | Média | P2 | Baseline axe |
+| BUG-11 | Usuários, acessibilidade | Modais de usuário: campos e seletor de perfil sem nome acessível | Média | P1 | Baseline axe |
+| BUG-12 | Usuários | "Selecionar todos" continua marcado ao trocar de página | Baixa | P2 | Exploratório |
+| BUG-13 | Registro | "Reset" não restaura a máscara da senha | Baixa | P2 | Exploratório |
+
+## Prioridade de correção
+
+| Prioridade | Defeito | Severidade | Por que essa prioridade |
+|---|---|---|---|
+| P0 | BUG-02 | Alta | Corrompe o dado em silêncio, atinge qualquer pessoa que edite um nome com aspas e não tem contorno além de redigitar. O mesmo trecho de código pede revisão de segurança. |
+| P1 | BUG-03 | Alta | Na prática impede adicionar e editar usuários só com o teclado, e não há outro caminho para essas ações. |
+| P1 | BUG-09 | Alta | O leitor de tela não identifica os controles da tabela. A correção é barata (rótulos) e não muda comportamento. |
+| P1 | BUG-11 | Média | Mesmo componente e mesmo tipo de correção do BUG-03 e do BUG-09: sai junto, a custo quase nulo. |
+| P1 | BUG-05 | Média | Dado inválido entra pela principal porta de cadastro. A validação já existe no formulário de registro e pode ser reaproveitada. |
+| P1 | BUG-07 | Média | Quem usa leitor de tela não sabe por que o cadastro falhou e não consegue concluí-lo. |
+| P2 | BUG-04 | Média | Há contorno: a busca e o filtro levam ao mesmo registro sem ordenar. |
+| P2 | BUG-08 | Média | Hoje nada é enviado a um servidor. Passa a P0 no dia em que o upload enviar o arquivo. |
+| P2 | BUG-06 | Média | Sem efeito além de um texto maior que o anunciado; correção simples. |
+| P2 | BUG-10 | Média | Atinge muitas telas e exige rever a paleta com o design: é para planejar, não para remendar. |
+| P2 | BUG-01 | Baixa | Só a legenda está errada; nenhum dado é afetado. |
+| P2 | BUG-12 | Baixa | A seleção não alimenta nenhuma ação na tela. |
+| P2 | BUG-13 | Baixa | Depende de uma sequência incomum: exibir a senha e depois limpar o formulário. |
+
+Severidade e prioridade não andam juntas. O BUG-09 é de severidade alta e o BUG-11, média, mas os dois ficam em
+P1 porque a correção é a mesma. O BUG-05 é médio e sobe para P1 porque corrigir custa pouco e protege a entrada
+de dados. O BUG-04 quebra um critério de nível A da WCAG e ainda assim fica em P2, porque existe contorno.
 
 ## Detalhamento
 

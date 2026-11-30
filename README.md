@@ -12,7 +12,7 @@ documenta os defeitos encontrados, cada um com evidência.
 | Provas de defeito | **8 testes `@bug`** adicionais, que falham de forma esperada e comprovam defeitos reais |
 | Execução | Cerca de 35 s para tudo, em paralelo, sem retries e sem nenhuma espera fixa |
 | Estabilidade | 125 de 125 execuções passaram em 5 repetições seguidas da suíte inteira (ver a limitação do WebKit em macOS) |
-| Defeitos | **13**, mais 9 observações, em [docs/defeitos-encontrados.md](docs/defeitos-encontrados.md) |
+| Defeitos | **13**, classificados por severidade e prioridade (1 P0, 5 P1 e 7 P2), mais 9 observações, em [docs/defeitos-encontrados.md](docs/defeitos-encontrados.md) |
 | Pipeline | GitHub Actions: lint e tipos, um job por navegador, relatório HTML unificado e evidências |
 
 **Documentação**
