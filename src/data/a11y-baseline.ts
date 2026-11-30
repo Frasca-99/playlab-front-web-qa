@@ -29,11 +29,21 @@ export const USERS_TABLE: A11yRegion = {
   },
 };
 
-export const USER_MODAL: A11yRegion = {
+/** O mesmo contêiner serve aos dois modais; o conteúdo, e portanto a dívida, muda. */
+export const NEW_USER_MODAL: A11yRegion = {
   name: 'modal de novo usuário',
   selector: '[data-testid="modal"]',
   knownViolations: {
     'color-contrast': 'BUG-10',
     'select-name': 'BUG-11',
+  },
+};
+
+export const EDIT_USER_MODAL: A11yRegion = {
+  name: 'modal de edição de usuário',
+  selector: '[data-testid="modal"]',
+  knownViolations: {
+    'color-contrast': 'BUG-10',
+    label: 'BUG-11',
   },
 };
