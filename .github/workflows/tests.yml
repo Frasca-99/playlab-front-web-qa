@@ -1,0 +1,166 @@
+name: testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Dias úteis às 09:00 UTC. A aplicação é de terceiros e pode mudar sem nenhum commit neste repositório.
+    - cron: '0 9 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      projeto:
+        description: Navegador ou dispositivo
+        type: choice
+        default: todos
+        options: [todos, chromium, firefox, mobile-chrome, mobile-safari]
+      filtro:
+        description: 'Tag ou trecho do título (ex.: @smoke, @a11y, @bug). Vazio executa tudo.'
+        type: string
+        default: ''
+
+# Um push novo cancela a execução anterior do mesmo ramo: menos tráfego na aplicação e retorno mais rápido.
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  qualidade:
+    name: Lint e tipos
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Lint (reprova espera fixa, clique forçado, teste focado ou sem asserção)
+        run: npm run lint
+
+      - name: Checagem de tipos
+        run: npm run typecheck
+
+  testes:
+    name: ${{ matrix.projeto }}
+    needs: qualidade
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      # Um navegador com falha não cancela os outros: o diagnóstico precisa do quadro completo.
+      fail-fast: false
+      matrix:
+        # Um job por projeto, em paralelo. Na execução manual dá para escolher um só.
+        projeto: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.projeto != 'todos' && format('["{0}"]', inputs.projeto) || '["chromium", "firefox", "mobile-chrome", "mobile-safari"]') }}
+    env:
+      PROJETO: ${{ matrix.projeto }}
+      FILTRO: ${{ inputs.filtro }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Identificar o navegador do projeto
+        id: navegador
+        run: |
+          case "$PROJETO" in
+            chromium | mobile-chrome) nome=chromium ;;
+            firefox) nome=firefox ;;
+            mobile-safari) nome=webkit ;;
+            *) echo "Projeto desconhecido: $PROJETO" >&2; exit 1 ;;
+          esac
+          echo "nome=$nome" >> "$GITHUB_OUTPUT"
+          echo "playwright=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache do navegador
+        id: cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.navegador.outputs.playwright }}-${{ steps.navegador.outputs.nome }}
+
+      - name: Instalar o navegador e as dependências do sistema
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps "${{ steps.navegador.outputs.nome }}"
+
+      - name: Instalar só as dependências do sistema (navegador restaurado do cache)
+        if: steps.cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps "${{ steps.navegador.outputs.nome }}"
+
+      # --pass-with-no-tests: um filtro manual pode não ter testes em todos os projetos (ex.: @a11y só roda no Chromium).
+      - name: Executar os testes
+        run: npx playwright test --project="$PROJETO" --pass-with-no-tests ${FILTRO:+--grep "$FILTRO"}
+        env:
+          PLAYWRIGHT_BLOB_OUTPUT_NAME: report-${{ matrix.projeto }}.zip
+
+      # Os dois envios rodam mesmo se os testes falharem: é quando as evidências mais importam.
+      - name: Publicar o resultado bruto (entrada do relatório unificado)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: blob-report-${{ matrix.projeto }}
+          path: blob-report/
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Publicar evidências (trace, vídeo e captura de tela das falhas; JUnit)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidencias-${{ matrix.projeto }}
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  relatorio:
+    name: Relatório unificado
+    needs: testes
+    if: ${{ !cancelled() && needs.testes.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Baixar os resultados de todos os projetos
+        uses: actions/download-artifact@v8
+        with:
+          path: all-blob-reports
+          pattern: blob-report-*
+          merge-multiple: true
+
+      - name: Unir em um único relatório HTML
+        run: npx playwright merge-reports --reporter=html ./all-blob-reports
+
+      - name: Resumo na página da execução
+        run: |
+          npx playwright merge-reports --reporter=json ./all-blob-reports > resultados.json
+          node .github/scripts/job-summary.mjs resultados.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publicar o relatório HTML
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
