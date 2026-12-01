@@ -26,6 +26,7 @@ plataforma administrativa: dado errado, operação perdida ou pessoa impedida de
 | RF-10 | Limite anunciado não é aplicado: a bio aceita mais que os 200 caracteres do contador | Confirmado | Alta | Médio | Médio | BUG-06 |
 | RF-11 | O upload aceita arquivo fora das regras anunciadas (extensão e 5 MB) | Confirmado | Alta | Médio | Médio | BUG-08 |
 | RF-12 | "Selecionar todos" fica marcado ao trocar de página, sem nenhuma linha selecionada | Confirmado | Alta | Baixo | Baixo | BUG-12 |
+| RF-13 | Outras entradas de dados sem validação: o assistente em etapas aceita e-mail inválido e a tabela editável aceita quantidade negativa | Confirmado | Alta | Médio | Médio | BUG-14, BUG-15 (fora do escopo automatizado) |
 
 ## Riscos técnicos
 

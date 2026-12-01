@@ -10,10 +10,11 @@ passar: o que está errado é afirmado como errado.
 |---|---|
 | Teste `@bug` | Um teste em `tests/known-defects/` afirma o comportamento correto e falha de forma esperada (`test.fail`). Rode com `npm run test:bugs`; o erro real de cada um aparece no relatório HTML. |
 | Baseline axe | A violação é detectada pelo axe no teste T7 e está listada em `src/data/a11y-baseline.ts`. O resultado completo fica anexado ao relatório. |
-| Exploratório | Encontrado e reproduzido na exploração da aplicação; baixo impacto, sem teste dedicado. |
+| Exploratório | Encontrado e reproduzido na exploração da aplicação; sem teste dedicado, por ter baixo impacto ou estar fora do escopo automatizado. |
 
-As capturas de tela deste documento foram tiradas da aplicação publicada em 30/11/2026 e estão em
-[evidencias](evidencias).
+As capturas de tela deste documento foram tiradas da aplicação publicada, em 30/11 e 01/12/2026, e estão em
+[evidencias](evidencias). Parte veio de roteiros do Playwright e parte de uma sessão de exploração no
+navegador; os achados dessa sessão só entraram aqui depois de reproduzidos de novo por roteiro.
 
 **Severidade:** Alta = perda de dados ou bloqueio de uso para um grupo de pessoas; Média = regra anunciada e não
 cumprida, ou dificuldade relevante; Baixa = inconsistência sem efeito sobre os dados.
@@ -43,6 +44,8 @@ a coerência entre partes da aplicação, a WCAG 2.1 níveis A e AA e os padrõe
 | BUG-11 | Usuários, acessibilidade | Modais de usuário: campos e seletor de perfil sem nome acessível | Média | P1 | Baseline axe |
 | BUG-12 | Usuários | "Selecionar todos" continua marcado ao trocar de página | Baixa | P2 | Exploratório |
 | BUG-13 | Registro | "Reset" não restaura a máscara da senha | Baixa | P2 | Exploratório |
+| BUG-14 | Assistente em etapas | Avança com e-mail em formato inválido | Média | P2 | Exploratório |
+| BUG-15 | Tabela editável | Aceita quantidade negativa e preço não numérico; total fica negativo | Média | P2 | Exploratório |
 
 ## Prioridade de correção
 
@@ -60,6 +63,8 @@ a coerência entre partes da aplicação, a WCAG 2.1 níveis A e AA e os padrõe
 | P2 | BUG-10 | Média | Atinge muitas telas e exige rever a paleta com o design: é para planejar, não para remendar. |
 | P2 | BUG-01 | Baixa | Só a legenda está errada; nenhum dado é afetado. |
 | P2 | BUG-12 | Baixa | A seleção não alimenta nenhuma ação na tela. |
+| P2 | BUG-14 | Média | Dado inválido passa adiante, mas em uma seção fora da jornada principal. Corrige junto com o BUG-05, reaproveitando a mesma validação. |
+| P2 | BUG-15 | Média | Total errado na tela, também fora da jornada principal; a tabela é só de demonstração de edição. |
 | P2 | BUG-13 | Baixa | Depende de uma sequência incomum: exibir a senha e depois limpar o formulário. |
 
 Severidade e prioridade não andam juntas. O BUG-09 é de severidade alta e o BUG-11, média, mas os dois ficam em
@@ -100,6 +105,10 @@ Ao editar, o campo abre truncado:
 
 ![Modal Edit User com o campo Name contendo apenas "Ana"](evidencias/bug-02-nome-truncado-no-modal.png)
 
+Confirmando sem alterar nada, o nome é gravado truncado:
+
+![Tabela com o usuário 16 gravado como "Ana"](evidencias/bug-02-nome-gravado-truncado.jpg)
+
 ### BUG-03 · Modal de usuário não gerencia o foco
 
 - **Passos:** com o teclado, focar "+ Add User" e pressionar Enter. Pressionar Tab. Pressionar Esc.
@@ -121,6 +130,8 @@ Ao editar, o campo abre truncado:
   há `aria-sort` e o texto continua "Name ↕", igual para crescente, decrescente e sem ordenação.
 - **Teste:** `tests/known-defects/accessibility.bugs.spec.ts`
 
+![Cabeçalhos depois de ordenar: todos continuam com o mesmo símbolo](evidencias/bug-04-ordenacao-sem-indicador.png)
+
 ### BUG-05 · Modal de usuário grava dados inválidos
 
 - **Passos:** "+ Add User", informar o e-mail `email-sem-arroba` e confirmar. Variações: confirmar com tudo
@@ -130,6 +141,10 @@ Ao editar, o campo abre truncado:
 - **Obtido:** o usuário é criado com o e-mail inválido; em branco, é criado como "New User" /
   "new@example.com", sem aviso; na edição, o nome fica vazio na tabela.
 - **Teste:** `tests/known-defects/users.bugs.spec.ts` (e-mail inválido)
+
+![Modal Add New User com o e-mail "sem-arroba"](evidencias/bug-05-modal-com-email-sem-arroba.jpg)
+
+![Usuário gravado na tabela com o e-mail "sem-arroba"](evidencias/bug-05-usuario-salvo-com-email-invalido.jpg)
 
 ### BUG-06 · Bio aceita mais que o limite anunciado
 
@@ -168,6 +183,10 @@ Ao editar, o campo abre truncado:
 
 ![Arquivo anotacoes.txt listado e a mensagem "Uploaded successfully!"](evidencias/bug-08-upload-txt-aceito.png)
 
+O mesmo com um arquivo de 7 MB, acima do limite e de tipo não aceito:
+
+![Arquivo de 7168 KB listado e a mensagem "Uploaded successfully!"](evidencias/bug-08-upload-7mb-aceito.jpg)
+
 ### BUG-09 · Controles da tabela de usuários sem nome acessível
 
 WCAG 4.1.2 Nome, Função, Valor (nível A). Regras do axe e elementos apontados:
@@ -201,6 +220,14 @@ atende a WCAG 1.4.1.
 
 ![Tabela de usuários: selos de perfil e de situação, legenda e paginação](evidencias/tabela-de-usuarios.png)
 
+![Selos de perfil e de situação ampliados](evidencias/bug-10-selos-de-perfil-e-situacao.png)
+
+No tema escuro o problema continua. Medido pelo axe na mesma tabela: legenda 3,41:1; selos "active" e "admin"
+3,83:1; selo "editor" 3,99:1 (ele mantém o fundo claro); selos "inactive" e "viewer" 4,28:1; botão
+"+ Add User" 4,46:1. Só o selo "pending" passa a atender o mínimo.
+
+![Tabela de usuários no tema escuro](evidencias/bug-10-tema-escuro.jpg)
+
 Na mesma imagem estão os controles do BUG-09: as setas da paginação, os dois seletores e as caixas de
 seleção, todos sem nome acessível.
 
@@ -221,7 +248,13 @@ seleção, todos sem nome acessível.
 - **Esperado:** a caixa do cabeçalho reflete as linhas visíveis, ou a seleção é mantida entre páginas.
 - **Obtido:** na página 2 o cabeçalho continua marcado e nenhuma linha está selecionada; voltando à página 1,
   a seleção sumiu e o cabeçalho segue marcado.
+- **Variação:** marcar tudo e depois buscar um termo dá o mesmo resultado, cabeçalho marcado sobre linhas
+  desmarcadas.
 - **Por que sem teste:** a seleção não alimenta nenhuma ação em massa na tela; o efeito é só visual.
+
+![Página 2 com a caixa do cabeçalho marcada e nenhuma linha selecionada](evidencias/bug-12-selecionar-todos-na-pagina-2.jpg)
+
+![Depois de uma busca: cabeçalho marcado e a linha encontrada desmarcada](evidencias/bug-12-selecionar-todos-apos-busca.jpg)
 
 ### BUG-13 · "Reset" não restaura a máscara da senha
 
@@ -229,6 +262,31 @@ seleção, todos sem nome acessível.
 - **Esperado:** o formulário volta ao estado inicial, com a senha mascarada.
 - **Obtido:** os campos são limpos, mas o campo de senha continua como texto: a próxima senha digitada aparece
   na tela.
+
+### BUG-14 · Assistente em etapas avança com e-mail inválido
+
+- **Passos:** em "Multi-Step Wizard", preencher First Name e Last Name, digitar `email-invalido` em Email e
+  clicar em "Next".
+- **Esperado:** a etapa 1 recusa o e-mail. A seção anuncia "validation at each step", o campo é do tipo
+  `email` e o formulário de registro da mesma aplicação recusa esse valor.
+- **Obtido:** o assistente vai para "Address Details" sem nenhuma mensagem. A validação da etapa confere
+  apenas se os campos estão preenchidos.
+- **Por que sem teste:** o assistente está fora do escopo automatizado (ver a estratégia de testes).
+
+![Etapa 1 do assistente com o e-mail "email-invalido"](evidencias/bug-14-assistente-email-invalido.jpg)
+
+![O assistente já na etapa de endereço](evidencias/bug-14-assistente-avancou-de-etapa.jpg)
+
+### BUG-15 · Tabela editável aceita quantidade negativa e preço não numérico
+
+- **Passos:** em "Inline Editable Table", trocar a quantidade do segundo produto para `-5` e o preço do
+  terceiro para `abc`.
+- **Esperado:** valores inválidos são recusados ou sinalizados; um total nunca fica negativo.
+- **Obtido:** a linha passa a mostrar total de `$-5,995`, o preço em texto vira `$0` sem aviso e o total geral
+  cai para `$-3,496`.
+- **Por que sem teste:** a tabela editável está fora do escopo automatizado.
+
+![Tabela editável com quantidade -5, preço "abc" e total geral negativo](evidencias/bug-15-tabela-editavel-total-negativo.jpg)
 
 ## Observações
 

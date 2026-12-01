@@ -22,6 +22,8 @@ export const BUGS = {
   'BUG-11': 'Modais de usuário: campos e seletor de perfil sem nome acessível (rótulos não associados)',
   'BUG-12': '"Selecionar todos" continua marcado ao trocar de página, sem nenhuma linha selecionada',
   'BUG-13': '"Reset" não restaura a máscara do campo de senha',
+  'BUG-14': 'Assistente em etapas avança com e-mail em formato inválido',
+  'BUG-15': 'Tabela editável aceita quantidade negativa e preço não numérico',
 } as const;
 
 export type BugId = keyof typeof BUGS;

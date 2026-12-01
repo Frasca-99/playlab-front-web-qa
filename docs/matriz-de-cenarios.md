@@ -43,6 +43,7 @@ formam a mesma verificação para quem usa a tela.
 | FRM-07 | Registro | Associação entre campos e rótulos | Acessibilidade | RA-07 | P1 | Sim (T4, T7) | T4 preenche tudo pelo rótulo; T7 fixa os nomes acessíveis | Automatizado |
 | FRM-08 | Registro | Operação por teclado | Acessibilidade | RA-02, RA-03 | P1 | Parcial (`@bug`) | O teclado é exercitado onde falha (modal e ordenação); o formulário usa controles nativos, de risco menor | Não automatizado |
 | EXT-05 | Registro | Erros associados aos campos e anunciados | Acessibilidade | RA-04 | P1 | Sim (`@bug`) | Sem isso, quem usa leitor de tela não sabe por que o envio falhou | Defeito (BUG-07) |
+| EXT-08 | Assistente em etapas | E-mail em formato inválido na etapa 1 | Negativo | RF-13 | P2 | Não | Seção fora do escopo; achado da exploração no navegador | Defeito (BUG-14) |
 
 ## Componentes dinâmicos e assíncronos
 
@@ -70,6 +71,7 @@ formam a mesma verificação para quem usa a tela.
 | INT-01 | Modal | Abrir, preencher, confirmar e fechar | Funcional | RF-04 | P0 | Sim (T3) | O modal é o meio de adicionar e editar usuários; valida o estado final na tabela | Automatizado |
 | INT-02 | Interações | Arrastar e soltar, hover, menu de contexto | Funcional | — | P2 | Não | Fora do caminho de uma plataforma administrativa; interações caras de manter | Não automatizado |
 | INT-03 | Interações | iframes e Shadow DOM | Funcional | — | P2 | Não | Conteúdo de demonstração, sem regra de negócio | Não automatizado |
+| EXT-09 | Tabela editável | Quantidade negativa e preço não numérico | Negativo | RF-13 | P2 | Não | Seção fora do escopo; achado da exploração no navegador | Defeito (BUG-15) |
 
 ## Acessibilidade
 
