@@ -342,9 +342,9 @@ navegador). Foi usado de forma ampla neste desafio.
 - **Código:** page objects, fixtures, builders, os oito testes, as provas de defeito, o lint e a pipeline.
 - **Documentação:** este README e o relatório de defeitos.
 - **Evidências:** as capturas de tela em `docs/evidencias`, tiradas da aplicação por roteiro.
-- **Exploração no navegador (01/12):** em uma segunda rodada, o Claude operou o navegador passo a passo,
-  reproduziu os defeitos na tela, gerou parte das capturas e encontrou dois defeitos fora do escopo
-  automatizado (BUG-14 e BUG-15).
+- **Exploração no navegador (01/12):** uma segunda rodada, feita por mim com o Claude conectado ao navegador
+  (MCP), reproduziu os defeitos na tela e encontrou dois fora do escopo automatizado (BUG-14 e BUG-15). A
+  ferramenta gerou as capturas dessa rodada.
 
 **Como o conteúdo foi validado**
 
@@ -384,8 +384,9 @@ navegador). Foi usado de forma ampla neste desafio.
 
 - A condução foi minha: defini as regras de trabalho e o padrão de qualidade (abaixo) e pedi os ajustes finais
   da entrega, como incluir as capturas de tela dos defeitos e declarar aqui a ferramenta usada.
-- A segunda rodada de exploração no navegador, em 01/12, foi iniciada e conduzida por mim em outra sessão com o
-  Claude: ele operou a tela e gerou as capturas, e eu trouxe o resultado para este projeto.
+- A segunda rodada de exploração no navegador, em 01/12, eu fiz com o Claude auxiliando pelo navegador (MCP):
+  operei parte dos fluxos e ele operou outros, enquanto eu acompanhava, interrompia e conferia a tela. As
+  capturas dessa rodada foram geradas pela ferramenta.
 - Cada defeito do relatório traz passos de reprodução que podem ser repetidos à mão no navegador, sem a
   suíte; as capturas mostram o que aparece na tela em cada caso.
 
