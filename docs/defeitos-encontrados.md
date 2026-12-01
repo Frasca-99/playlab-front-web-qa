@@ -303,3 +303,4 @@ Pontos que não contrariam uma regra clara e dependem de decisão de produto.
 | O-07 | A busca cobre nome e e-mail; não encontra por perfil, situação ou ID, e não ignora espaços no início do termo. |
 | O-08 | O botão do menu recolhido não informa `aria-expanded`. |
 | O-09 | Os dados vivem na memória da página: recarregar descarta usuários adicionados, editados e excluídos. Esperado para uma aplicação de prática sem backend. |
+| O-10 | No WebKit, tocar em um link do menu enquanto as fontes ainda carregam faz a rolagem animada terminar antes da seção. Em 30 tentativas, 8 pararam 18 px antes e 1 parou 274 px antes; com as fontes já carregadas, as 30 chegaram ao ponto certo. Atinge quem navega logo ao abrir a página, em conexão lenta. |

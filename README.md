@@ -13,8 +13,8 @@ documenta os defeitos encontrados, cada um com evidência.
 | Suíte principal | **8 testes** (o limite do enunciado), que geram **17 execuções** em 4 projetos: Chromium, Firefox, Pixel 7 e iPhone 13 (WebKit) |
 | Provas de defeito | **8 testes `@bug`** adicionais, que falham de forma esperada e comprovam defeitos reais |
 | Execução | Cerca de 35 s para tudo, em paralelo, sem retries e sem nenhuma espera fixa |
-| Estabilidade | 125 de 125 execuções passaram em 5 repetições seguidas da suíte inteira (ver a limitação do WebKit em macOS) |
-| Defeitos | **15**, classificados por severidade e prioridade (1 P0, 5 P1 e 9 P2), mais 9 observações, em [docs/defeitos-encontrados.md](docs/defeitos-encontrados.md) |
+| Estabilidade | 125 de 125 execuções em 5 repetições seguidas da suíte inteira; a única instabilidade encontrada foi corrigida na causa, sem retry |
+| Defeitos | **15**, classificados por severidade e prioridade (1 P0, 5 P1 e 9 P2), mais 10 observações, em [docs/defeitos-encontrados.md](docs/defeitos-encontrados.md) |
 | Pipeline | GitHub Actions: lint e tipos, um job por navegador, relatório HTML unificado e evidências; passou na primeira execução, sem ajustes |
 
 **Documentação**
@@ -214,7 +214,7 @@ observável:
 
 | Situação | O que a suíte espera |
 |---|---|
-| Aplicação pronta após abrir | A legenda da tabela sair do texto fixo do HTML: sinal de que o `app.js` registrou os eventos |
+| Aplicação pronta após abrir | A legenda da tabela sair do texto fixo do HTML (o `app.js` registrou os eventos) e as fontes terminarem de carregar (o layout parou de se mexer) |
 | Carga do dropdown (2 s) | O seletor ficar habilitado; o limite de 8 s é teto, não espera |
 | Confirmar ou cancelar o modal | O modal ficar oculto |
 | Trocar de página | O texto da legenda de paginação mudar |
@@ -356,7 +356,8 @@ navegador). Foi usado de forma ampla neste desafio.
   inexistente, e falhou nos três; o lint foi testado com espera fixa, clique forçado e teste sem asserção.
 - Os achados da exploração no navegador só entraram no relatório depois de reproduzidos de novo por roteiro:
   assistente em etapas, tabela editável, seleção após busca e contraste no tema escuro.
-- A suíte inteira rodou 5 vezes seguidas nos 4 projetos, sem falha. A pipeline foi simulada localmente (modo
+- A suíte inteira rodou 5 vezes seguidas nos 4 projetos, sem falha, medida repetida depois da correção da
+  instabilidade do WebKit. A pipeline foi simulada localmente (modo
   CI por projeto, união dos relatórios e resumo) e confirmada na primeira execução no GitHub.
 
 **Erros e limitações encontrados no que a ferramenta produziu**
@@ -372,6 +373,10 @@ navegador). Foi usado de forma ampla neste desafio.
   documentada, não defeito.
 - Uma espera pelo fim das animações, escrita para a análise do axe, travaria em qualquer região com animação
   sem fim. O problema apareceu ao capturar as evidências e a espera passou a ignorar esse tipo de animação.
+- O teste de tela reduzida falhava cerca de 1 vez em 20 no WebKit: a rolagem animada do menu parava antes da
+  seção. A primeira hipótese, lentidão, estava errada, e aumentar o limite de espera não resolveu. Um
+  experimento mostrou a causa: as fontes ainda carregavam quando o toque acontecia. O critério de "aplicação
+  pronta" passou a incluir as fontes, e o teste passou 40 de 40 vezes sob carga.
 - A ferramenta não consegue executar o GitHub Actions localmente: o workflow foi validado por partes antes do
   envio e passou na primeira execução real, sem ajustes.
 

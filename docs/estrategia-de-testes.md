@@ -146,7 +146,8 @@ Todo localizador parte da raiz do seu componente, porque a página repete rótul
 **Sincronização.** Nenhuma espera fixa (o lint reprova `waitForTimeout`). A suíte espera por estado
 observável: seletor habilitado, texto da legenda de paginação alterado, modal fechado, mensagem visível. A
 aplicação está pronta quando a legenda da tabela deixa de mostrar o texto inicial do HTML, sinal de que o
-`app.js` já registrou todos os eventos. A única espera longa é a do dropdown, com limite próprio e
+`app.js` já registrou todos os eventos, e quando as fontes terminam de carregar, porque até lá o layout ainda
+se desloca (no WebKit isso fazia a rolagem animada do menu terminar fora do lugar). A única espera longa é a do dropdown, com limite próprio e
 justificado (a carga leva 2 s por desenho).
 
 **Dados de teste.** A aplicação guarda tudo na memória da página, então cada teste abre uma página nova e já
