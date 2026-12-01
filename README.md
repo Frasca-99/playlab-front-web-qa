@@ -14,7 +14,7 @@ documenta os defeitos encontrados, cada um com evidência.
 | Provas de defeito | **8 testes `@bug`** adicionais, que falham de forma esperada e comprovam defeitos reais |
 | Execução | Cerca de 35 s para tudo, em paralelo, sem retries e sem nenhuma espera fixa |
 | Estabilidade | 125 de 125 execuções passaram em 5 repetições seguidas da suíte inteira (ver a limitação do WebKit em macOS) |
-| Defeitos | **13**, classificados por severidade e prioridade (1 P0, 5 P1 e 7 P2), mais 9 observações, em [docs/defeitos-encontrados.md](docs/defeitos-encontrados.md) |
+| Defeitos | **15**, classificados por severidade e prioridade (1 P0, 5 P1 e 9 P2), mais 9 observações, em [docs/defeitos-encontrados.md](docs/defeitos-encontrados.md) |
 | Pipeline | GitHub Actions: lint e tipos, um job por navegador, relatório HTML unificado e evidências; passou na primeira execução, sem ajustes |
 
 **Documentação**
@@ -342,6 +342,9 @@ navegador). Foi usado de forma ampla neste desafio.
 - **Código:** page objects, fixtures, builders, os oito testes, as provas de defeito, o lint e a pipeline.
 - **Documentação:** este README e o relatório de defeitos.
 - **Evidências:** as capturas de tela em `docs/evidencias`, tiradas da aplicação por roteiro.
+- **Exploração no navegador (01/12):** em uma segunda rodada, o Claude operou o navegador passo a passo,
+  reproduziu os defeitos na tela, gerou parte das capturas e encontrou dois defeitos fora do escopo
+  automatizado (BUG-14 e BUG-15).
 
 **Como o conteúdo foi validado**
 
@@ -351,6 +354,8 @@ navegador). Foi usado de forma ampla neste desafio.
   massa (o erro de cada uma está no relatório HTML).
 - Controles negativos: o snapshot de acessibilidade foi testado com nome errado, ordem trocada e controle
   inexistente, e falhou nos três; o lint foi testado com espera fixa, clique forçado e teste sem asserção.
+- Os achados da exploração no navegador só entraram no relatório depois de reproduzidos de novo por roteiro:
+  assistente em etapas, tabela editável, seleção após busca e contraste no tema escuro.
 - A suíte inteira rodou 5 vezes seguidas nos 4 projetos, sem falha. A pipeline foi simulada localmente (modo
   CI por projeto, união dos relatórios e resumo) e confirmada na primeira execução no GitHub.
 
