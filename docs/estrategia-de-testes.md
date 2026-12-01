@@ -232,7 +232,8 @@ do Playwright instalados.
 - **Sem retries.** Uma oscilação de rede aparece como falha; a decisão é consciente (seção 8).
 - **WebKit no macOS exige a tela ligada.** Com a tela apagada ou a tampa fechada, o WebKit do Playwright não
   entrega cliques (o evento cai no `<html>`) e o projeto `mobile-safari` falha por tempo esgotado. É uma
-  limitação do ambiente local, identificada pelo log de energia do sistema; Chromium e Firefox não são afetados.
+  limitação do ambiente local, identificada pelo log de energia do sistema; Chromium e Firefox não são afetados,
+  e na pipeline, em Linux, o WebKit passa normalmente.
 
 ## 13. Próximos passos
 

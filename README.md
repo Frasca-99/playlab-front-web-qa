@@ -1,5 +1,7 @@
 # PlayLab: estratégia e automação de testes Front Web
 
+[![testes](https://github.com/Frasca-99/playlab-front-web-qa/actions/workflows/tests.yml/badge.svg)](https://github.com/Frasca-99/playlab-front-web-qa/actions/workflows/tests.yml)
+
 Case técnico de Engenharia de Qualidade Front Web. A solução analisa o
 [PlayLab — Playwright Practice Arena](https://playwrightlab.github.io/) como se fosse uma plataforma
 administrativa, prioriza os riscos, automatiza oito testes escolhidos por risco, valor e custo de manutenção e
@@ -13,7 +15,7 @@ documenta os defeitos encontrados, cada um com evidência.
 | Execução | Cerca de 35 s para tudo, em paralelo, sem retries e sem nenhuma espera fixa |
 | Estabilidade | 125 de 125 execuções passaram em 5 repetições seguidas da suíte inteira (ver a limitação do WebKit em macOS) |
 | Defeitos | **13**, classificados por severidade e prioridade (1 P0, 5 P1 e 7 P2), mais 9 observações, em [docs/defeitos-encontrados.md](docs/defeitos-encontrados.md) |
-| Pipeline | GitHub Actions: lint e tipos, um job por navegador, relatório HTML unificado e evidências |
+| Pipeline | GitHub Actions: lint e tipos, um job por navegador, relatório HTML unificado e evidências; passou na primeira execução, sem ajustes |
 
 **Documentação**
 
@@ -291,6 +293,9 @@ testes falham. Na execução manual é possível escolher um projeto e um filtro
 trecho de título). O paralelismo é baixo de propósito (2 processos por job), por se tratar de um site público
 de terceiros.
 
+O histórico de execuções, com o resumo e os artefatos de cada uma, fica na aba
+[Actions](https://github.com/Frasca-99/playlab-front-web-qa/actions/workflows/tests.yml) do repositório.
+
 ## Decisões técnicas
 
 | Decisão | Por quê |
@@ -321,8 +326,8 @@ Os trade-offs de cada uma estão na [estratégia de testes](docs/estrategia-de-t
   não entrega cliques: o evento cai no `<html>` e os testes do projeto `mobile-safari` falham por tempo
   esgotado, enquanto Chromium e Firefox seguem passando. O log de energia do sistema (`pmset -g log`) coincidiu
   com as duas janelas em que isso ocorreu, e um experimento com a tela apagada confirmou. É limitação do
-  ambiente local, não da aplicação nem dos testes; a pipeline roda em Linux, e a primeira execução dirá se há
-  algo equivalente lá.
+  ambiente local, não da aplicação nem dos testes: na pipeline, que roda em Linux, o projeto `mobile-safari`
+  passa normalmente.
 
 ## Uso de Inteligência Artificial
 
@@ -347,7 +352,7 @@ navegador). Foi usado de forma ampla neste desafio.
 - Controles negativos: o snapshot de acessibilidade foi testado com nome errado, ordem trocada e controle
   inexistente, e falhou nos três; o lint foi testado com espera fixa, clique forçado e teste sem asserção.
 - A suíte inteira rodou 5 vezes seguidas nos 4 projetos, sem falha. A pipeline foi simulada localmente (modo
-  CI por projeto, união dos relatórios e resumo).
+  CI por projeto, união dos relatórios e resumo) e confirmada na primeira execução no GitHub.
 
 **Erros e limitações encontrados no que a ferramenta produziu**
 
@@ -362,8 +367,8 @@ navegador). Foi usado de forma ampla neste desafio.
   documentada, não defeito.
 - Uma espera pelo fim das animações, escrita para a análise do axe, travaria em qualquer região com animação
   sem fim. O problema apareceu ao capturar as evidências e a espera passou a ignorar esse tipo de animação.
-- A ferramenta não consegue executar o GitHub Actions: o workflow foi validado por partes, e a primeira
-  execução real precisa ser conferida.
+- A ferramenta não consegue executar o GitHub Actions localmente: o workflow foi validado por partes antes do
+  envio e passou na primeira execução real, sem ajustes.
 
 **Participação manual**
 
