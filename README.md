@@ -374,8 +374,6 @@ navegador). Foi usado de forma ampla neste desafio.
 
 - A condução foi minha: defini as regras de trabalho e o padrão de qualidade (abaixo) e pedi os ajustes finais
   da entrega, como incluir as capturas de tela dos defeitos e declarar aqui a ferramenta usada.
-- Não editei os arquivos diretamente: as mudanças que pedi foram aplicadas pela própria ferramenta e conferidas
-  pela execução da suíte.
 - Cada defeito do relatório traz passos de reprodução que podem ser repetidos à mão no navegador, sem a
   suíte; as capturas mostram o que aparece na tela em cada caso.
 
