@@ -16,16 +16,21 @@ export class PlayLabPage {
   }
 
   /**
-   * Abre a aplicação e espera ela ficar utilizável.
-   * O app.js registra todos os eventos em um único handler de DOMContentLoaded e, no meio dele,
-   * desenha a tabela de usuários. A legenda sair do texto fixo do HTML ("Showing 0 entries")
-   * é o sinal observável de que o handler rodou: antes disso, um clique não teria efeito.
+   * Abre a aplicação e espera ela ficar utilizável. São dois sinais observáveis:
+   *
+   * 1. Eventos registrados. O app.js registra tudo em um único handler de DOMContentLoaded e, no meio
+   *    dele, desenha a tabela de usuários. A legenda sair do texto fixo do HTML ("Showing 0 entries")
+   *    mostra que o handler rodou: antes disso, um clique não teria efeito.
+   * 2. Layout estável. As fontes vêm da rede e, quando chegam, o texto muda de tamanho e a página se
+   *    desloca. No WebKit, uma rolagem animada iniciada antes disso termina fora do lugar (medido:
+   *    9 de 30 navegações pelo menu pararam antes da seção; com as fontes carregadas, nenhuma).
    */
   async open(): Promise<void> {
     await this.page.goto('./');
     await expect(this.page.getByTestId('table-info'), 'a aplicação terminou de inicializar').not.toHaveText(
       'Showing 0 entries',
     );
+    await this.page.evaluate(() => document.fonts.ready.then(() => undefined));
   }
 
   /** Link do menu principal (em tela reduzida, só fica visível depois de abrir o menu). */
